@@ -1,0 +1,12 @@
+node_modules
+.next
+.env
+*.tsbuildinfo
+test-results
+playwright-report
+.DS_Store
+*.log
+
+# Local interview material
+/INTERVIEW-GUIDE.md
+/fleet-copilot-AGENT.md

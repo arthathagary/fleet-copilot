@@ -1,0 +1,5 @@
+{
+  "name": "@fleet/simulator",
+  "private": true,
+  "type": "module"
+}

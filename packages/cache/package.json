@@ -1,0 +1,5 @@
+{
+  "name": "@fleet/cache",
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "@fleet/api",
+  "private": true,
+  "type": "module"
+}

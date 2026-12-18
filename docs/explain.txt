@@ -1,0 +1,128 @@
+history baseline 
+Limit  (cost=25739.69..25751.35 rows=100 width=81) (actual time=103.806..121.146 rows=100 loops=1)
+  Buffers: shared hit=482 read=13934
+  ->  Gather Merge  (cost=25739.69..25965.57 rows=1936 width=81) (actual time=103.799..121.099 rows=100 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=482 read=13934
+        ->  Sort  (cost=24739.66..24742.08 rows=968 width=81) (actual time=72.318..72.333 rows=78 loops=3)
+              Sort Key: ts DESC, event_id DESC
+              Sort Method: top-N heapsort  Memory: 51kB
+              Buffers: shared hit=482 read=13934
+              Worker 0:  Sort Method: top-N heapsort  Memory: 51kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 51kB
+              ->  Parallel Seq Scan on baseline  (cost=0.00..24702.67 rows=968 width=81) (actual time=31.408..69.975 rows=767 loops=3)
+                    Filter: ((vehicle_id = 'DXB-0042'::text) AND (ts < CURRENT_DATE) AND (ts >= (CURRENT_DATE - 1)))
+                    Rows Removed by Filter: 332567
+                    Buffers: shared hit=352 read=13934
+Planning Time: 0.269 ms
+Execution Time: 121.477 ms
+history telemetry 
+Limit  (cost=2.58..353.79 rows=100 width=81) (actual time=0.034..0.160 rows=100 loops=1)
+  Buffers: shared hit=104
+  ->  Append  (cost=2.58..8097.97 rows=2305 width=81) (actual time=0.032..0.146 rows=100 loops=1)
+        Buffers: shared hit=104
+        Subplans Removed: 14
+        ->  Index Scan using telemetry_2026_12_17_vehicle_id_ts_event_id_idx on telemetry_2026_12_17 telemetry_1  (cost=0.43..7971.97 rows=2291 width=81) (actual time=0.031..0.137 rows=100 loops=1)
+              Index Cond: ((vehicle_id = 'DXB-0042'::text) AND (ts >= (CURRENT_DATE - 1)) AND (ts < CURRENT_DATE))
+              Buffers: shared hit=104
+Planning:
+  Buffers: shared hit=28
+Planning Time: 0.770 ms
+Execution Time: 0.212 ms
+spatial baseline 
+Gather  (cost=1000.00..5227796.00 rows=100 width=81) (actual time=73.470..1535.222 rows=458 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=1456 read=13742
+  ->  Parallel Seq Scan on baseline  (cost=0.00..5226786.00 rows=42 width=81) (actual time=621.425..1241.882 rows=153 loops=3)
+        Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        Rows Removed by Filter: 333181
+        Buffers: shared hit=1456 read=13742
+Planning Time: 3.122 ms
+JIT:
+  Functions: 6
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 34.133 ms (Deform 13.288 ms), Inlining 360.456 ms, Optimization 727.081 ms, Emission 572.646 ms, Total 1694.316 ms
+Execution Time: 1540.721 ms
+spatial telemetry 
+Gather  (cost=1000.00..7218.74 rows=113 width=87) (actual time=1.084..197.842 rows=458 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=875
+  ->  Parallel Append  (cost=0.00..6207.44 rows=55 width=87) (actual time=0.278..1.061 rows=153 loops=3)
+        Buffers: shared hit=875
+        ->  Seq Scan on telemetry_2026_12_11 telemetry_1  (cost=0.00..0.00 rows=1 width=129) (actual time=0.001..0.002 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_12 telemetry_2  (cost=0.00..0.00 rows=1 width=129) (actual time=0.001..0.001 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_13 telemetry_3  (cost=0.00..0.00 rows=1 width=129) (actual time=0.001..0.001 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_14 telemetry_4  (cost=0.00..0.00 rows=1 width=129) (actual time=0.001..0.001 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_15 telemetry_5  (cost=0.00..0.00 rows=1 width=129) (actual time=0.001..0.002 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_18 telemetry_8  (cost=0.00..0.00 rows=1 width=129) (actual time=0.001..0.001 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_19 telemetry_9  (cost=0.00..0.00 rows=1 width=129) (actual time=0.001..0.001 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_20 telemetry_10  (cost=0.00..0.00 rows=1 width=129) (actual time=0.001..0.001 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_21 telemetry_11  (cost=0.00..0.00 rows=1 width=129) (actual time=0.002..0.002 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_22 telemetry_12  (cost=0.00..0.00 rows=1 width=129) (actual time=0.002..0.002 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_23 telemetry_13  (cost=0.00..0.00 rows=1 width=129) (actual time=0.001..0.001 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_24 telemetry_14  (cost=0.00..0.00 rows=1 width=129) (actual time=0.001..0.001 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Seq Scan on telemetry_2026_12_25 telemetry_15  (cost=0.00..0.00 rows=1 width=129) (actual time=0.006..0.006 rows=0 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+        ->  Parallel Bitmap Heap Scan on telemetry_2026_12_17 telemetry_7  (cost=14.83..3427.11 rows=27 width=81) (actual time=0.184..1.035 rows=207 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+              Rows Removed by Filter: 174
+              Heap Blocks: exact=381
+              Buffers: shared hit=395
+              ->  Bitmap Index Scan on telemetry_2026_12_17_location_idx  (cost=0.00..14.82 rows=321 width=0) (actual time=0.136..0.136 rows=381 loops=1)
+                    Index Cond: (location && _st_expand('0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision))
+                    Buffers: shared hit=14
+        ->  Parallel Bitmap Heap Scan on telemetry_2026_12_16 telemetry_6  (cost=14.35..2780.12 rows=32 width=81) (actual time=0.564..1.786 rows=251 loops=1)
+              Filter: st_dwithin(location, '0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision, true)
+              Rows Removed by Filter: 213
+              Heap Blocks: exact=464
+              Buffers: shared hit=480
+              ->  Bitmap Index Scan on telemetry_2026_12_16_location_idx  (cost=0.00..14.34 rows=257 width=0) (actual time=0.435..0.436 rows=464 loops=1)
+                    Index Cond: (location && _st_expand('0101000020E61000006F1283C0CAB14B407F6ABC7493583940'::geography, '500'::double precision))
+                    Buffers: shared hit=16
+Planning:
+  Buffers: shared hit=13
+Planning Time: 0.863 ms
+Execution Time: 197.969 ms
+time baseline 
+Gather  (cost=1000.00..26914.63 rows=1703 width=81) (actual time=67.503..157.934 rows=1875 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=736 read=13550
+  ->  Parallel Seq Scan on baseline  (cost=0.00..25744.33 rows=710 width=81) (actual time=26.949..54.063 rows=625 loops=3)
+        Filter: ((ts >= (CURRENT_DATE - 1)) AND (ts < ((CURRENT_DATE - 1) + '00:05:00'::interval)))
+        Rows Removed by Filter: 332708
+        Buffers: shared hit=736 read=13550
+Planning Time: 0.166 ms
+Execution Time: 158.047 ms
+time telemetry 
+Append  (cost=0.00..15533.36 rows=1845 width=81) (actual time=0.162..135.808 rows=1875 loops=1)
+  Buffers: shared hit=6574
+  Subplans Removed: 14
+  ->  Bitmap Heap Scan on telemetry_2026_12_17 telemetry_1  (cost=12.50..7177.61 rows=1831 width=81) (actual time=0.161..135.653 rows=1875 loops=1)
+        Recheck Cond: ((ts >= (CURRENT_DATE - 1)) AND (ts < ((CURRENT_DATE - 1) + '00:05:00'::interval)))
+        Rows Removed by Index Recheck: 458126
+        Heap Blocks: lossy=6572
+        Buffers: shared hit=6574
+        ->  Bitmap Index Scan on telemetry_2026_12_17_ts_idx  (cost=0.00..12.04 rows=8846 width=0) (actual time=0.139..0.139 rows=65720 loops=1)
+              Index Cond: ((ts >= (CURRENT_DATE - 1)) AND (ts < ((CURRENT_DATE - 1) + '00:05:00'::interval)))
+              Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=28
+Planning Time: 1.873 ms
+Execution Time: 136.032 ms
+

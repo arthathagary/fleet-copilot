@@ -1,0 +1,5 @@
+{
+  "name": "@fleet/domain",
+  "private": true,
+  "type": "module"
+}

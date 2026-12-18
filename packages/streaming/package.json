@@ -1,0 +1,5 @@
+{
+  "name": "@fleet/streaming",
+  "private": true,
+  "type": "module"
+}

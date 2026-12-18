@@ -1,0 +1,7 @@
+services:
+  worker:
+    command: ["sleep","infinity"]
+    image: fleet-copilot-test:local
+  init:
+    image: fleet-copilot-test:local
+

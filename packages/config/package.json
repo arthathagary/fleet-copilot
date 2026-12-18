@@ -1,0 +1,5 @@
+{
+  "name": "@fleet/config",
+  "private": true,
+  "type": "module"
+}
